@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "id": "rathole",
+  "kind": "tool-pack",
+  "name": {
+    "zh": "Rathole 内网穿透",
+    "en": "Rathole Tunnel"
+  },
+  "description": {
+    "zh": "Rust 编写的高吞吐、低延迟安全反向内网穿透",
+    "en": "Fast, secure Rust reverse proxy tunnel for NAT traversal"
+  },
+  "version": "0.5.0",
+  "min_panel_version": "1.0.14",
+  "category": "tunnel",
+  "trust": "official",
+  "author": "lqqai",
+  "license": "Apache-2.0",
+  "homepage": "https://github.com/rapiz1/rathole",
+  "permissions": [
+    "systemd:manage",
+    "network:ports"
+  ],
+  "tags": [
+    "tunnel",
+    "rust",
+    "nat"
+  ],
+  "ui": {
+    "fields": [
+      {
+        "key": "bind_addr",
+        "label_zh": "监听地址",
+        "label_en": "Bind Addr",
+        "type": "text",
+        "default": "0.0.0.0:2333"
+      },
+      {
+        "key": "default_token",
+        "label_zh": "认证 Token",
+        "label_en": "Default Token",
+        "type": "password",
+        "random": true
+      }
+    ]
+  },
+  "runtime": {
+    "binary": "rathole",
+    "service_name": "panel-rathole",
+    "config_format": "toml",
+    "config_template": "[server]\nbind_addr = \"{{bind_addr}}\"\ndefault_token = \"{{default_token}}\"\n\n[server.services.web]\nbind_addr = \"0.0.0.0:5202\"\n"
+  }
+}

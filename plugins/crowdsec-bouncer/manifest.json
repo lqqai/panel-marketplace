@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "id": "crowdsec-bouncer",
+  "kind": "tool-pack",
+  "name": {
+    "zh": "CrowdSec 防护联动",
+    "en": "CrowdSec + Bouncer"
+  },
+  "description": {
+    "zh": "协同威胁情报引擎与本地 nftables/iptables 防火墙封禁联动",
+    "en": "Collaborative IPS with nftables/iptables firewall bouncer"
+  },
+  "version": "1.6.4",
+  "min_panel_version": "1.0.14",
+  "category": "security",
+  "trust": "official",
+  "author": "lqqai",
+  "license": "MIT",
+  "homepage": "https://github.com/crowdsecurity/crowdsec",
+  "permissions": [
+    "systemd:manage",
+    "firewall:manage"
+  ],
+  "tags": [
+    "ips",
+    "crowdsec",
+    "firewall"
+  ],
+  "ui": {
+    "fields": [
+      {
+        "key": "bouncer",
+        "label_zh": "Bouncer 类型",
+        "label_en": "Bouncer",
+        "type": "select",
+        "default": "nftables",
+        "options": [
+          "nftables",
+          "iptables"
+        ]
+      }
+    ]
+  },
+  "runtime": {
+    "binary": "cscli",
+    "service_name": "crowdsec",
+    "install_cmd": "curl -s https://packagecloud.io/install/repositories/crowdsec/crowdsec/script.deb.sh | bash && apt-get install -y crowdsec crowdsec-firewall-bouncer-{{bouncer}}"
+  }
+}

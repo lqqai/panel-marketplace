@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "id": "dns-propagation",
+  "kind": "tool-pack",
+  "name": {
+    "zh": "全球 DoH DNS 传播",
+    "en": "Global DoH DNS Propagation"
+  },
+  "description": {
+    "zh": "并发对比 Cloudflare / Google / Quad9 / AliDNS / DNSPod 解析一致性",
+    "en": "Compare DNS resolution across 5 global DoH resolvers"
+  },
+  "version": "1.0.0",
+  "min_panel_version": "1.0.14",
+  "category": "diag",
+  "trust": "official",
+  "author": "lqqai",
+  "license": "Apache-2.0",
+  "homepage": "https://github.com/lqqai/Panel",
+  "permissions": [
+    "network:outbound"
+  ],
+  "tags": [
+    "dns",
+    "doh",
+    "builtin"
+  ],
+  "ui": {
+    "fields": [
+      {
+        "key": "default_record",
+        "label_zh": "默认记录类型",
+        "label_en": "Default Record",
+        "type": "select",
+        "default": "A",
+        "options": [
+          "A",
+          "AAAA",
+          "CNAME",
+          "MX",
+          "TXT"
+        ]
+      }
+    ]
+  },
+  "runtime": {
+    "binary": "builtin",
+    "config_format": "json"
+  },
+  "builtin_handler": "tools.dns_propagation"
+}

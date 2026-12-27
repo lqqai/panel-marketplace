@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "id": "safeline-waf",
+  "kind": "compose-app",
+  "name": {
+    "zh": "SafeLine 雷池 WAF",
+    "en": "SafeLine WAF"
+  },
+  "description": {
+    "zh": "长亭开源智能语义分析 Web 应用防火墙社区版",
+    "en": "Community semantic-analysis Web Application Firewall"
+  },
+  "version": "7.5.0",
+  "min_panel_version": "1.0.14",
+  "category": "security",
+  "trust": "official",
+  "author": "lqqai",
+  "license": "GPL-3.0",
+  "homepage": "https://github.com/chaitin/SafeLine",
+  "permissions": [
+    "docker:manage",
+    "network:ports"
+  ],
+  "tags": [
+    "waf",
+    "security",
+    "http"
+  ],
+  "ui": {
+    "fields": [
+      {
+        "key": "mgmt_port",
+        "label_zh": "管理端口",
+        "label_en": "Admin Port",
+        "type": "port",
+        "default": "9443"
+      }
+    ]
+  },
+  "runtime": {
+    "service_name": "safeline-waf",
+    "config_format": "yaml",
+    "install_cmd": "bash -c \"$(curl -fsSLk https://waf-ce.chaitin.cn/release/latest/manager.sh)\""
+  }
+}

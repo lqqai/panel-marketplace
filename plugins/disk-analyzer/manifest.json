@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "id": "disk-analyzer",
+  "kind": "tool-pack",
+  "name": {
+    "zh": "磁盘大文件分析器",
+    "en": "Disk Space Analyzer"
+  },
+  "description": {
+    "zh": "交互式 ncdu / duf 风格目录占用树与日志/缓存安全清理建议",
+    "en": "Interactive ncdu/duf directory tree analyzer & cleanup suggestions"
+  },
+  "version": "1.0.0",
+  "min_panel_version": "1.0.14",
+  "category": "storage",
+  "trust": "official",
+  "author": "lqqai",
+  "license": "Apache-2.0",
+  "homepage": "https://github.com/lqqai/Panel",
+  "permissions": [
+    "filesystem:read"
+  ],
+  "tags": [
+    "disk",
+    "ncdu",
+    "duf",
+    "builtin"
+  ],
+  "ui": {
+    "fields": [
+      {
+        "key": "root_path",
+        "label_zh": "默认扫描路径",
+        "label_en": "Default Path",
+        "type": "path",
+        "default": "/var"
+      }
+    ]
+  },
+  "runtime": {
+    "binary": "builtin",
+    "config_format": "json"
+  },
+  "builtin_handler": "disks.analyze"
+}

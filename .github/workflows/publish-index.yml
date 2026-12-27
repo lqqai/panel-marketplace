@@ -1,0 +1,35 @@
+name: Publish Marketplace Index
+
+on:
+  push:
+    branches: ["main"]
+    paths:
+      - "plugins/**"
+      - "scripts/build-index.mjs"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-index:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/validate.mjs
+      - run: node scripts/build-index.mjs
+        env:
+          MARKETPLACE_SIGNING_KEY: ${{ secrets.MARKETPLACE_SIGNING_KEY }}
+      - name: Commit updated index.json
+        run: |
+          if [ -n "$(git status --porcelain index.json index.json.sig 2>/dev/null)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add index.json
+            [ -f index.json.sig ] && git add index.json.sig || true
+            git commit -m "chore(index): rebuild marketplace index [skip ci]"
+            git push
+          fi

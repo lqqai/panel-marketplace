@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "id": "endlessh",
+  "kind": "tool-pack",
+  "name": {
+    "zh": "Endlessh SSH 蜜罐",
+    "en": "Endlessh Honeypot"
+  },
+  "description": {
+    "zh": "极低开销 SSH 蜜罐 tarpit，无限拖慢自动化扫描与爆破机器人",
+    "en": "Ultra-light SSH tarpit honeypot that traps scanners & brute-forcers"
+  },
+  "version": "1.1.0",
+  "min_panel_version": "1.0.14",
+  "category": "storage",
+  "trust": "official",
+  "author": "lqqai",
+  "license": "Unlicense",
+  "homepage": "https://github.com/skeeto/endlessh",
+  "permissions": [
+    "systemd:manage",
+    "network:ports"
+  ],
+  "tags": [
+    "honeypot",
+    "ssh",
+    "security"
+  ],
+  "ui": {
+    "fields": [
+      {
+        "key": "listen_port",
+        "label_zh": "蜜罐端口",
+        "label_en": "Honeypot Port",
+        "type": "port",
+        "default": "22"
+      },
+      {
+        "key": "delay_ms",
+        "label_zh": "响应延迟 (ms)",
+        "label_en": "Banner Delay (ms)",
+        "type": "number",
+        "default": "10000"
+      }
+    ]
+  },
+  "runtime": {
+    "binary": "endlessh",
+    "service_name": "panel-endlessh",
+    "config_format": "ini",
+    "config_template": "Port {{listen_port}}\nDelay {{delay_ms}}\nMaxLineLength 32\nMaxClients 4096\nLogLevel 1\n"
+  }
+}

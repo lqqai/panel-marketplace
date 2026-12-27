@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "id": "rclone-sync",
+  "kind": "tool-pack",
+  "name": {
+    "zh": "Rclone 挂载与同步",
+    "en": "Rclone Mount & Sync"
+  },
+  "description": {
+    "zh": "将 S3/R2/WebDAV/Google Drive/OneDrive 挂载为本地目录或定时同步",
+    "en": "Mount & sync S3/R2/WebDAV/GDrive/OneDrive cloud storage"
+  },
+  "version": "1.69.1",
+  "min_panel_version": "1.0.14",
+  "category": "storage",
+  "trust": "official",
+  "author": "lqqai",
+  "license": "MIT",
+  "homepage": "https://github.com/rclone/rclone",
+  "permissions": [
+    "filesystem:mount",
+    "systemd:manage"
+  ],
+  "tags": [
+    "rclone",
+    "mount",
+    "backup"
+  ],
+  "ui": {
+    "fields": [
+      {
+        "key": "remote",
+        "label_zh": "Remote 路径",
+        "label_en": "Remote",
+        "type": "text",
+        "default": "myremote:bucket"
+      },
+      {
+        "key": "mount_dir",
+        "label_zh": "本地挂载点",
+        "label_en": "Mount Point",
+        "type": "path",
+        "default": "/mnt/rclone"
+      }
+    ]
+  },
+  "runtime": {
+    "binary": "rclone",
+    "service_name": "panel-rclone",
+    "install_cmd": "curl https://rclone.org/install.sh | bash"
+  }
+}

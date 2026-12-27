@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "id": "ipquality",
+  "kind": "tool-pack",
+  "name": {
+    "zh": "IPQuality 体检",
+    "en": "IPQuality Check"
+  },
+  "description": {
+    "zh": "检测 IP 欺诈分、风险标签、邮局连通性与流媒体/AI 解锁",
+    "en": "Check IP fraud score, reputation, SMTP & streaming/AI unlock"
+  },
+  "version": "1.2.0",
+  "min_panel_version": "1.0.14",
+  "category": "diag",
+  "trust": "official",
+  "author": "lqqai",
+  "license": "MIT",
+  "homepage": "https://github.com/xykt/IPQuality",
+  "permissions": [
+    "network:outbound",
+    "exec:cli"
+  ],
+  "tags": [
+    "ip",
+    "fraud",
+    "streaming"
+  ],
+  "ui": {
+    "fields": [
+      {
+        "key": "ip_ver",
+        "label_zh": "协议",
+        "label_en": "IP Version",
+        "type": "select",
+        "default": "-4",
+        "options": [
+          "-4",
+          "-6"
+        ]
+      }
+    ]
+  },
+  "runtime": {
+    "binary": "ipquality",
+    "run_cmd": "bash <(curl -sL https://IP.Check.Place) {{ip_ver}} -n"
+  }
+}

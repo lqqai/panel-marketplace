@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "id": "caddy-coraza",
+  "kind": "compose-app",
+  "name": {
+    "zh": "Caddy + Coraza WAF",
+    "en": "Caddy + Coraza WAF"
+  },
+  "description": {
+    "zh": "Caddy 自动 HTTPS 反向代理集成 OWASP Coraza WAF",
+    "en": "Caddy reverse proxy paired with OWASP Coraza WAF"
+  },
+  "version": "2.9.0",
+  "min_panel_version": "1.0.14",
+  "category": "security",
+  "trust": "official",
+  "author": "lqqai",
+  "license": "Apache-2.0",
+  "homepage": "https://github.com/corazawaf/coraza-caddy",
+  "permissions": [
+    "docker:manage",
+    "network:ports"
+  ],
+  "tags": [
+    "caddy",
+    "coraza",
+    "waf"
+  ],
+  "ui": {
+    "fields": [
+      {
+        "key": "upstream",
+        "label_zh": "上游地址",
+        "label_en": "Upstream",
+        "type": "text",
+        "default": "http://127.0.0.1:8080"
+      }
+    ]
+  },
+  "runtime": {
+    "service_name": "caddy-coraza",
+    "config_format": "yaml",
+    "compose_template": "services:\n  caddy:\n    image: ghcr.io/corazawaf/coraza-caddy:latest\n    container_name: caddy-coraza\n    ports: [\"80:80\", \"443:443\"]\n    restart: unless-stopped\n    volumes:\n      - ./Caddyfile:/etc/caddy/Caddyfile:ro\n"
+  }
+}

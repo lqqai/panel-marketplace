@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "id": "nexttrace",
+  "kind": "tool-pack",
+  "name": {
+    "zh": "NextTrace 路由追踪",
+    "en": "NextTrace"
+  },
+  "description": {
+    "zh": "现代三网去/回程可视化路由追踪（带 ASN 与地理跳点）",
+    "en": "Modern visual traceroute with ASN & GeoIP hop mapping"
+  },
+  "version": "1.3.7",
+  "min_panel_version": "1.0.14",
+  "category": "diag",
+  "trust": "official",
+  "author": "lqqai",
+  "license": "GPL-3.0",
+  "homepage": "https://github.com/nxtrace/NTrace-core",
+  "permissions": [
+    "network:raw",
+    "exec:cli"
+  ],
+  "tags": [
+    "traceroute",
+    "asn",
+    "network"
+  ],
+  "ui": {
+    "fields": [
+      {
+        "key": "default_target",
+        "label_zh": "默认目标",
+        "label_en": "Default Target",
+        "type": "text",
+        "default": "1.1.1.1"
+      }
+    ]
+  },
+  "runtime": {
+    "binary": "nexttrace",
+    "install_cmd": "curl -sL nxtrace.org/nt | bash",
+    "run_cmd": "nexttrace --raw {{default_target}}"
+  },
+  "builtin_handler": "diag.nexttrace"
+}

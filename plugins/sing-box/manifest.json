@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "id": "sing-box",
+  "kind": "tool-pack",
+  "name": {
+    "zh": "sing-box 统一内核",
+    "en": "sing-box"
+  },
+  "description": {
+    "zh": "多协议通用网络核心，支持配置校验与 systemd 托管",
+    "en": "Universal proxy platform with config validation & systemd unit"
+  },
+  "version": "1.11.4",
+  "min_panel_version": "1.0.14",
+  "category": "tunnel",
+  "trust": "official",
+  "author": "lqqai",
+  "license": "GPL-3.0",
+  "homepage": "https://github.com/SagerNet/sing-box",
+  "permissions": [
+    "systemd:manage",
+    "network:ports"
+  ],
+  "tags": [
+    "proxy",
+    "hy2",
+    "vless",
+    "tuic"
+  ],
+  "ui": {
+    "fields": [
+      {
+        "key": "listen_port",
+        "label_zh": "监听端口",
+        "label_en": "Listen Port",
+        "type": "port",
+        "default": "8443"
+      },
+      {
+        "key": "password",
+        "label_zh": "密码",
+        "label_en": "Password",
+        "type": "password",
+        "random": true
+      }
+    ]
+  },
+  "runtime": {
+    "binary": "sing-box",
+    "service_name": "panel-sing-box",
+    "config_format": "json",
+    "install_cmd": "curl -fsSL https://sing-box.app/install.sh | sh",
+    "config_template": "{\n  \"log\": {\"level\": \"info\"},\n  \"inbounds\": [{\"type\": \"hysteria2\", \"listen\": \"::\", \"listen_port\": {{listen_port}}, \"users\": [{\"password\": \"{{password}}\"}]}],\n  \"outbounds\": [{\"type\": \"direct\"}]\n}\n"
+  }
+}

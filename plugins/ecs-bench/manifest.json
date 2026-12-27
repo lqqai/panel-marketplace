@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "id": "ecs-bench",
+  "kind": "tool-pack",
+  "name": {
+    "zh": "融合怪 (Go 版)",
+    "en": "ECS Benchmark (Go)"
+  },
+  "description": {
+    "zh": "spiritLHLS/ecs 零依赖综合性能、三网回程与流媒体解锁测评",
+    "en": "Zero-dependency all-in-one VPS hardware, network & unlock benchmark"
+  },
+  "version": "0.1.5",
+  "min_panel_version": "1.0.14",
+  "category": "diag",
+  "trust": "official",
+  "author": "lqqai",
+  "license": "MIT",
+  "homepage": "https://github.com/spiritLHLS/ecs",
+  "permissions": [
+    "exec:cli",
+    "network:outbound"
+  ],
+  "tags": [
+    "benchmark",
+    "cpu",
+    "disk",
+    "unlock"
+  ],
+  "ui": {
+    "fields": [
+      {
+        "key": "mode",
+        "label_zh": "模式",
+        "label_en": "Mode",
+        "type": "select",
+        "default": "basic",
+        "options": [
+          "basic",
+          "full",
+          "network"
+        ]
+      }
+    ]
+  },
+  "runtime": {
+    "binary": "ecs",
+    "install_cmd": "curl -L https://raw.githubusercontent.com/spiritLHLS/ecs/main/goecs.sh -o /tmp/goecs.sh && bash /tmp/goecs.sh install",
+    "run_cmd": "goecs -l zh -menu=false"
+  }
+}

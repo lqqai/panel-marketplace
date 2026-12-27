@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "id": "netbird",
+  "kind": "compose-app",
+  "name": {
+    "zh": "NetBird 零信任组网",
+    "en": "NetBird Mesh"
+  },
+  "description": {
+    "zh": "基于 WireGuard 的开源零信任虚拟组网客户端与管理端",
+    "en": "Open-source WireGuard zero-trust mesh networking"
+  },
+  "version": "0.39.0",
+  "min_panel_version": "1.0.14",
+  "category": "tunnel",
+  "trust": "official",
+  "author": "lqqai",
+  "license": "BSD-3-Clause",
+  "homepage": "https://github.com/netbirdio/netbird",
+  "permissions": [
+    "docker:manage",
+    "network:tun"
+  ],
+  "tags": [
+    "mesh",
+    "wireguard",
+    "zero-trust"
+  ],
+  "ui": {
+    "fields": [
+      {
+        "key": "setup_key",
+        "label_zh": "Setup Key",
+        "label_en": "Setup Key",
+        "type": "password",
+        "default": ""
+      },
+      {
+        "key": "mgmt_url",
+        "label_zh": "管理端 URL",
+        "label_en": "Management URL",
+        "type": "text",
+        "default": "https://api.netbird.io:443"
+      }
+    ]
+  },
+  "runtime": {
+    "service_name": "netbird",
+    "config_format": "yaml",
+    "compose_template": "services:\n  netbird:\n    image: netbirdio/netbird:latest\n    container_name: netbird\n    network_mode: host\n    cap_add: [NET_ADMIN]\n    restart: unless-stopped\n    environment:\n      NB_SETUP_KEY: \"{{setup_key}}\"\n      NB_MANAGEMENT_URL: \"{{mgmt_url}}\"\n    volumes:\n      - netbird-data:/etc/netbird\nvolumes:\n  netbird-data:\n"
+  }
+}

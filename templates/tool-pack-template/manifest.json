@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "id": "example-tool",
+  "kind": "tool-pack",
+  "name": {
+    "zh": "\u793a\u4f8b\u5de5\u5177",
+    "en": "Example Tool"
+  },
+  "description": {
+    "zh": "\u5de5\u5177\u4e00\u53e5\u8bdd\u4e2d\u6587\u7b80\u4ecb",
+    "en": "One-line English description"
+  },
+  "version": "1.0.0",
+  "min_panel_version": "1.0.14",
+  "category": "diag",
+  "trust": "community",
+  "author": "your-github-handle",
+  "license": "MIT",
+  "homepage": "https://github.com/example/example-tool",
+  "permissions": [
+    "systemd:manage"
+  ],
+  "tags": [
+    "cli"
+  ],
+  "ui": {
+    "fields": [
+      {
+        "key": "listen_port",
+        "label_zh": "\u76d1\u542c\u7aef\u53e3",
+        "label_en": "Listen Port",
+        "type": "port",
+        "default": "8080"
+      }
+    ]
+  },
+  "runtime": {
+    "binary": "example-tool",
+    "service_name": "panel-example-tool",
+    "install_cmd": "echo 'Replace with verified install command'",
+    "config_format": "toml",
+    "config_template": "listen = \"0.0.0.0:{{listen_port}}\"\n"
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "id": "rustdesk-server",
+  "kind": "compose-app",
+  "name": {
+    "zh": "RustDesk 远程桌面",
+    "en": "RustDesk Server"
+  },
+  "description": {
+    "zh": "一键自建 RustDesk ID 与中继服务 (hbbs / hbbr)",
+    "en": "Self-hosted RustDesk rendezvous & relay server (hbbs / hbbr)"
+  },
+  "version": "1.1.12",
+  "min_panel_version": "1.0.14",
+  "category": "tunnel",
+  "trust": "official",
+  "author": "lqqai",
+  "license": "AGPL-3.0",
+  "homepage": "https://github.com/rustdesk/rustdesk-server",
+  "permissions": [
+    "docker:manage",
+    "network:ports"
+  ],
+  "tags": [
+    "remote-desktop",
+    "relay"
+  ],
+  "ui": {
+    "fields": [
+      {
+        "key": "relay_host",
+        "label_zh": "公网域名或 IP",
+        "label_en": "Public Host / IP",
+        "type": "text",
+        "default": "your.domain.com"
+      }
+    ]
+  },
+  "runtime": {
+    "service_name": "rustdesk-server",
+    "config_format": "yaml",
+    "compose_template": "services:\n  hbbs:\n    image: rustdesk/rustdesk-server:latest\n    container_name: hbbs\n    command: hbbs -r {{relay_host}}:21117\n    network_mode: host\n    restart: unless-stopped\n    volumes:\n      - ./data:/root\n  hbbr:\n    image: rustdesk/rustdesk-server:latest\n    container_name: hbbr\n    command: hbbr\n    network_mode: host\n    restart: unless-stopped\n    volumes:\n      - ./data:/root\n"
+  }
+}
